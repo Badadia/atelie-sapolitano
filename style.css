@@ -1,0 +1,297 @@
+/* Paleta de Cores de Sapinho Pastel */
+:root {
+  --fundo-creme: #efefcb;
+  --verde-pastel-claro: #e0f2e9;
+  --verde-sapo: #a3c9a8;
+  --verde-sapo-escuro: #84b58f;
+  --texto-escuro: #4a5d52;
+}
+
+/* Configurações Gerais */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Fredoka", sans-serif; /* A fonte fofa */
+}
+
+body {
+  background-color: var(--fundo-creme);
+  color: var(--texto-escuro);
+}
+
+/* Cabeçalho */
+header {
+  background-color: var(--verde-pastel-claro);
+  padding: 20px 50px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+.logo {
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--verde-sapo-escuro);
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+}
+
+nav a {
+  text-decoration: none;
+  color: var(--texto-escuro);
+  font-weight: 500;
+  transition: color 0.3s;
+}
+
+nav a:hover {
+  color: var(--verde-sapo-escuro);
+}
+
+/* Seção Início (Hero) com Imagem de Fundo */
+.hero {
+  display: flex;
+  align-items: stretch; /* Faz o bloco escuro esticar do topo até o fim do banner */
+
+  /* A imagem de fundo */
+  background-image: url("imgs/foias.jpg");
+  background-size: cover;
+  background-position: center;
+
+  min-height: 80vh;
+}
+
+/* O "Esboçado" escuro preenchendo toda a lateral */
+.hero-texto {
+  width: 50%; /* Ocupa exatamente metade da tela */
+
+  /* Fundo escuro (um tom de verde bem profundo, quase preto) com 85% de transparência */
+  background: rgba(30, 45, 35, 0.85);
+
+  backdrop-filter: blur(3px); /* Dá aquele efeito de vidro fumê */
+
+  padding: 80px 50px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center; /* Mantém o texto no meio da altura */
+
+  /* A mágica do esboço: a linha tracejada dividindo a parte escura da foto! */
+  border-right: 4px dashed var(--verde-sapo);
+}
+
+/* Letras destacadas em cores claras (creme e verde pastel) */
+.hero-texto h1 {
+  font-size: 3.5em;
+  color: var(--fundo-creme); /* Título bem clarinho */
+  margin-bottom: 20px;
+}
+
+.hero-texto p {
+  font-size: 1.2em;
+  color: var(--verde-pastel-claro); /* Texto clarinho */
+  margin-bottom: 30px;
+  line-height: 1.6;
+}
+
+/* Ajustando o botão para combinar com o fundo escuro */
+.hero-texto .btn {
+  align-self: flex-start; /* Para o botão não esticar e ficar grandão */
+  background-color: var(--verde-sapo);
+  color: #111; /* Letra escura no botão para dar leitura */
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.hero-texto .btn:hover {
+  background-color: var(--fundo-creme);
+}
+
+/* Esconde a imagem antiga */
+.hero-imagem {
+  display: none;
+}
+
+/* DICA BÔNUS: Para não quebrar no celular! */
+@media (max-width: 768px) {
+  .hero-texto {
+    width: 100%; /* No celular, o fundo escuro ocupa a tela toda */
+    border-right: none;
+    border-bottom: 4px dashed var(--verde-sapo); /* A costura vai para baixo */
+  }
+}
+
+.btn {
+  background-color: var(--verde-sapo);
+  color: white;
+  padding: 12px 24px;
+  text-decoration: none;
+  border-radius: 25px; /* Bordas arredondadas são mais amigáveis */
+  font-weight: 600;
+  font-size: 1.1em;
+  transition: background-color 0.3s;
+}
+
+.btn:hover {
+  background-color: var(--verde-sapo-escuro);
+}
+
+/* Vitrine de Produtos */
+.vitrine {
+  padding: 60px 50px;
+  background-color: var(--verde-pastel-claro);
+  text-align: center;
+}
+
+.vitrine h2 {
+  font-size: 2.5em;
+  color: var(--verde-sapo-escuro);
+  margin-bottom: 40px;
+}
+
+/* Isso aqui faz os produtos ficarem lado a lado e se ajustarem no celular sozinhos! */
+.grid-produtos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 30px;
+}
+
+.card {
+  background-color: white;
+  padding: 20px;
+  border-radius: 20px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+  transition: transform 0.3s;
+}
+
+.card:hover {
+  transform: translateY(
+    -10px
+  ); /* O card sobe um pouquinho quando passa o mouse */
+}
+
+.card img {
+  width: 100%;
+  border-radius: 15px;
+  margin-bottom: 15px;
+}
+
+.card h3 {
+  color: var(--verde-sapo-escuro);
+  margin-bottom: 10px;
+}
+
+.card p {
+  font-size: 0.9em;
+  color: #777;
+  margin-bottom: 15px;
+}
+
+.preco {
+  display: block;
+  font-size: 1.3em;
+  font-weight: 600;
+  color: var(--texto-escuro);
+  margin-bottom: 20px;
+}
+
+/* Botão de Comprar - Estilo Instagram */
+.btn-comprar {
+  display: inline-block;
+
+  /* Cria o efeito de degradê com as cores do Instagram */
+  background: linear-gradient(
+    45deg,
+    #f09433 0%,
+    #e6683c 25%,
+    #dc2743 50%,
+    #cc2366 75%,
+    #bc1888 100%
+  );
+
+  color: white;
+  padding: 10px 20px;
+  text-decoration: none;
+  border-radius: 20px;
+  font-weight: 500;
+
+  /* Uma transição suave para quando passar o mouse */
+  transition:
+    transform 0.3s,
+    box-shadow 0.3s;
+}
+
+/* Efeito quando passa o mouse por cima do botão */
+.btn-comprar:hover {
+  transform: scale(1.05); /* Faz o botão dar uma leve "crescida" */
+  box-shadow: 0 5px 15px rgba(220, 39, 67, 0.4); /* Cria uma sombra rosa/avermelhada */
+}
+/* Rodapé */
+footer {
+  text-align: center;
+  padding: 20px;
+  background-color: var(--verde-sapo-escuro);
+  color: white;
+}
+
+/* Seção Sobre Mim */
+.sobre-mim {
+  padding: 80px 50px;
+  background-color: var(
+    --fundo-creme
+  ); /* Fundo creme para destacar da vitrine verde */
+  display: flex;
+  justify-content: center;
+}
+
+.sobre-conteudo {
+  display: flex;
+  align-items: center;
+  max-width: 1000px; /* Não deixa a seção esticar demais em telas grandes */
+  gap: 50px; /* Espaço entre a foto e o texto */
+  background: white;
+  padding: 40px;
+  border-radius: 30px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+}
+
+.sobre-imagem {
+  flex: 1; /* Ocupa metade do espaço */
+}
+
+.sobre-imagem img {
+  width: 100%;
+  border-radius: 20px;
+  /* Uma bordinha verde para dar um charme */
+  border: 4px solid var(--verde-pastel-claro);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.sobre-texto {
+  flex: 1; /* Ocupa a outra metade do espaço */
+}
+
+.sobre-texto h2 {
+  font-size: 2.2em;
+  color: var(--verde-sapo-escuro);
+  margin-bottom: 20px;
+}
+
+.sobre-texto p {
+  font-size: 1.1em;
+  color: var(--texto-escuro);
+  line-height: 1.6;
+  margin-bottom: 15px;
+}
+
+/* Responsividade: Para ficar bonito no celular também! */
+@media (max-width: 768px) {
+  .sobre-conteudo {
+    flex-direction: column; /* Coloca a foto em cima e o texto embaixo */
+    padding: 20px;
+    text-align: center;
+  }
+}
